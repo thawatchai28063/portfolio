@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ธวัชชัย จันทกิจ | IT Portfolio</title>
+  <meta name="description" content="Portfolio ของ ธวัชชัย จันทกิจ - IT Technician, Network Support และ Industrial IT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-2: #eef5f2;
+      --ink: #10201a;
+      --muted: #51635c;
+      --soft: #7d8984;
+      --line: #d6e5df;
+      --accent: #08775f;
+      --accent-2: #185c8f;
+      --accent-3: #c78a2c;
+      --gold: #b57a20;
+      --radius: 10px;
+      --shadow: 0 24px 70px rgba(18, 37, 30, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(8, 119, 95, 0.14), transparent 28%),
+        radial-gradient(circle at 92% 18%, rgba(24, 92, 143, 0.12), transparent 28%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(244, 247, 246, 0.94) 380px),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(214, 229, 223, 0.82);
+      background: rgba(244, 247, 246, 0.84);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(8, 119, 95, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: var(--radius);
+    }
+
+    .nav-links a:hover { background: var(--surface); color: var(--ink); box-shadow: 0 8px 20px rgba(18, 37, 30, 0.06); }
+
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: 42px;
+      align-items: center;
+      padding: 58px 0 46px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 1px solid rgba(18, 128, 102, 0.28);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(8, 119, 95, 0.08);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .hero-chip {
+      padding: 7px 11px;
+      border: 1px solid rgba(8, 119, 95, 0.18);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(18, 37, 30, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .button.primary {
+      border-color: var(--accent);
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #0f9477);
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(18, 37, 30, 0.12);
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 560px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e7f0ec, #d7e4df);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-card {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .metric {
+      padding: 10px;
+      border-radius: var(--radius);
+      background: rgba(246, 248, 245, 0.86);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: -16px 0 38px;
+    }
+
+    .contact-item {
+      min-height: 78px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(22, 39, 31, 0.06);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(8, 119, 95, 0.32);
+      box-shadow: 0 16px 36px rgba(18, 37, 30, 0.10);
+      transform: translateY(-2px);
+    }
+
+    .contact-item span {
+      display: block;
+      color: var(--soft);
+      font-size: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    section {
+      padding: 58px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.2;
+    }
+
+    .section-copy {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 22px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 8px 28px rgba(22, 39, 31, 0.05);
+    }
+
+    .job-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .company-logo {
+      width: 116px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(18, 37, 30, 0.06);
+    }
+
+    .company-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .company-logo.fallback {
+      color: #fff;
+      background: linear-gradient(135deg, #1872b8, #12a0c9);
+      border-color: rgba(24, 114, 184, 0.28);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .job-period {
+      display: block;
+    }
+
+    .job h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .job-company {
+      margin: 0 0 14px;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .project {
+      position: relative;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 14px 34px rgba(18, 37, 30, 0.07);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .project:hover,
+    .project:focus {
+      border-color: rgba(18, 128, 102, 0.48);
+      box-shadow: 0 24px 54px rgba(18, 37, 30, 0.14);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .project::after {
+      content: "คลิกเพื่อดูรูปทั้งหมด";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(16, 32, 26, 0.72);
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      pointer-events: none;
+    }
+
+    .project:hover::after,
+    .project:focus::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-featured {
+      grid-column: auto;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      object-position: center;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(8, 119, 95, 0.07), rgba(24, 92, 143, 0.05)),
+        #f8faf8;
+    }
+
+    .project-tall .project-image { object-position: center; }
+
+    .project-slide .project-image {
+      object-fit: contain;
+      padding: 10px;
+      background: #ffffff;
+    }
+
+    .project-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .project h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .project p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(18, 128, 102, 0.09);
+      border: 1px solid rgba(18, 128, 102, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .project-link {
+      display: inline-flex;
+      margin-top: 14px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+    }
+
+    .skill-panel,
+    .info-panel {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 8px 28px rgba(22, 39, 31, 0.05);
+    }
+
+    .skill-panel h3,
+    .info-panel h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: var(--bg);
+      font-size: 14px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .cert-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .cert-row:first-of-type { border-top: 0; }
+
+    .status {
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(181, 122, 32, 0.12);
+    }
+
+    .status.done {
+      color: var(--accent);
+      background: rgba(18, 128, 102, 0.12);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: stretch;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(6, 14, 12, 0.86);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-panel {
+      width: min(1180px, 100%);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+      background: rgba(248, 250, 248, 0.98);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .lightbox-count {
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+    }
+
+    .lightbox-stage {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 46px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lightbox-main {
+      width: 100%;
+      height: min(72vh, 760px);
+      object-fit: contain;
+      border: 1px solid rgba(214, 229, 223, 0.9);
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, rgba(8, 119, 95, 0.08), rgba(24, 92, 143, 0.08)),
+        #111a16;
+    }
+
+    .lightbox-action {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(18, 37, 30, 0.10);
+    }
+
+    .lightbox-close { flex: 0 0 auto; }
+
+    .lightbox-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+      gap: 8px;
+      max-height: 132px;
+      overflow: auto;
+      padding-right: 3px;
+    }
+
+    .lightbox-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+
+    .lightbox-thumb.active { border-color: var(--accent); }
+
+    @media (max-width: 940px) {
+      .nav-links { display: none; }
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .hero-media,
+      .hero-media img { min-height: 460px; }
+      .contact-strip,
+      .skills-layout,
+      .info-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lightbox-stage { grid-template-columns: 38px minmax(0, 1fr) 38px; }
+    }
+
+    @media (max-width: 640px) {
+      .page,
+      .nav { width: min(100% - 22px, 1180px); }
+      .hero { padding-top: 34px; gap: 28px; }
+      .lead { font-size: 16px; }
+      .hero-media,
+      .hero-media img { min-height: 400px; }
+      .hero-card { grid-template-columns: 1fr; }
+      .section-head {
+        display: block;
+      }
+      .section-copy { margin-top: 12px; }
+      .job {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px;
+      }
+      .job-meta {
+        flex-direction: row;
+        align-items: center;
+      }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-image { height: 230px; }
+      .lightbox { padding: 8px; }
+      .lightbox-panel { padding: 10px; }
+      .lightbox-main { height: 64vh; }
+      .lightbox-thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+      .cert-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="หลัก">
+      <a class="brand" href="#top" aria-label="กลับไปด้านบน">
+        <span class="brand-mark">TJ</span>
+        <span>Thawatchai Portfolio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="https://github.com/thawatchai28063" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="page">
+    <section class="hero" aria-label="แนะนำตัว">
+      <div>
+        <div class="eyebrow">IT TECHNICIAN / NETWORK & SYSTEM SUPPORT</div>
+        <h1>ธวัชชัย จันทกิจ</h1>
+        <p class="lead">
+          มุ่งเน้นพัฒนาสายงาน IT Infrastructure, Network และ Industrial IT ดูแลระบบ IT ภายในองค์กรและโรงงานอุตสาหกรรม
+          ครอบคลุม MES, EMS, ERP, WMS, BI, CCTV และงาน Support เพื่อเพิ่มประสิทธิภาพและความเสถียรของการดำเนินงาน
+        </p>
+        <div class="hero-highlights" aria-label="ความถนัดหลัก">
+          <span class="hero-chip">Industrial IT</span>
+          <span class="hero-chip">Network Support</span>
+          <span class="hero-chip">LINE Bot</span>
+          <span class="hero-chip">Flutter / Web Tools</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">ดูผลงาน</a>
+          <a class="button" href="mailto:thawatchaijanthakit1@gmail.com">ติดต่อทางอีเมล</a>
+          <a class="button" href="https://github.com/thawatchai28063" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="profile/1.png" alt="ภาพโปรไฟล์ ธวัชชัย จันทกิจ">
+        <div class="hero-card" aria-label="สรุปความถนัด">
+          <div class="metric"><strong>3+</strong><span>ปีในงาน IT Support และ Network</span></div>
+          <div class="metric"><strong>MES</strong><span>Industrial IT และระบบโรงงาน</span></div>
+          <div class="metric"><strong>Full</strong><span>Hardware, Software, Network</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="contact" class="contact-strip">
+      <a class="contact-item" href="tel:0982065422">
+        <span>Phone</span>
+        <strong>098-206-5422</strong>
+      </a>
+      <a class="contact-item" href="mailto:thawatchaijanthakit1@gmail.com">
+        <span>Email</span>
+        <strong>thawatchaijanthakit1@gmail.com</strong>
+      </a>
+      <div class="contact-item">
+        <span>Location</span>
+        <strong>ระยอง, ประเทศไทย</strong>
+      </div>
+      <a class="contact-item" href="https://github.com/thawatchai28063" target="_blank" rel="noreferrer">
+        <span>GitHub</span>
+        <strong>github.com/thawatchai28063</strong>
+      </a>
+    </div>
+
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Experience</p>
+          <h2>ประสบการณ์ทำงาน</h2>
+        </div>
+        <p class="section-copy">ประสบการณ์ครอบคลุมงานโรงงานอุตสาหกรรม, NOC, Hospital IT Support และงานพัฒนาโปรแกรมภายในองค์กร</p>
+      </div>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="job-meta">
+            <div class="company-logo">
+              <img src="logos/thailesemi.jpg.png" alt="Thaile Semiconductor logo">
+            </div>
+            <span class="job-period">2025 - ปัจจุบัน<br>Rayong</span>
+          </div>
+          <div>
+            <h3>IT Technician</h3>
+            <p class="job-company">บ. ไทเลอ เซมิคอนดักเตอร์ จำกัด</p>
+            <ul class="clean-list">
+              <li>ดูแลระบบ MES สำหรับควบคุมกระบวนการผลิต (Manufacturing Execution System)</li>
+              <li>ดูแลระบบ EMS รวมถึงการตั้งค่า IP เครื่องจักรและระบบ Paperless</li>
+              <li>Support ระบบองค์กร เช่น ERP, OA, WMS และ BI</li>
+              <li>ตั้งค่าและดูแลเครื่องจักรในระบบการผลิต (Machine Setup & Integration)</li>
+              <li>แก้ไขปัญหา Hardware, Software, Network และ CCTV ภายในโรงงาน</li>
+              <li>ดูแลอุปกรณ์ IT เช่น Computer, Printer และ Network Device พร้อมประสานงาน Vendor</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-meta">
+            <div class="company-logo">
+              <img src="logos/blue-service.webp" alt="Blue Service logo">
+            </div>
+            <span class="job-period">2024 - 2025<br>NOC</span>
+          </div>
+          <div>
+            <h3>NOC Engineer</h3>
+            <p class="job-company">บ. บลู เซอร์วิส จำกัด</p>
+            <ul class="clean-list">
+              <li>เฝ้าระวังเครือข่ายเน็ตเวิร์คและติดตามสถานะระบบ</li>
+              <li>ตรวจสอบความปลอดภัยเครือข่าย วิเคราะห์ปัญหา และประสานงานทีมที่เกี่ยวข้อง</li>
+              <li>ติดตามความคืบหน้าการแก้ไข สรุปผล และรายงานสถานะให้ลูกค้า</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-meta">
+            <div class="company-logo">
+              <img src="logos/ubonrak.png" alt="Ubonrak Thonburi Hospital logo">
+            </div>
+            <span class="job-period">2023<br>Hospital IT</span>
+          </div>
+          <div>
+            <h3>IT Support & Programmer</h3>
+            <p class="job-company">โรงพยาบาลอุบลรัตน์ ธนบุรี</p>
+            <ul class="clean-list">
+              <li>เขียนโปรแกรมสแกนยืนยันตัวตนและตรวจสอบความพร้อมใช้งานเครื่องมือแพทย์</li>
+              <li>ดูแลระบบคอมพิวเตอร์ ติดตั้งโปรแกรม และอุปกรณ์ภายในองค์กร</li>
+              <li>จัดการเครือข่ายสาย LAN ภายในองค์กร</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Projects</p>
+          <h2>ผลงานเด่น</h2>
+        </div>
+        <p class="section-copy">รวมผลงานตามโฟลเดอร์โปรเจกต์ และสไลด์ Medicaltool ที่เปิดดูบนเว็บได้แบบแกลเลอรี</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project project-featured project-tall" role="button" tabindex="0" data-project-title="IT Asset Management" data-gallery='["it asset Management/1.jpg","it asset Management/1b3e6f3552caf03894010c29ac0151a0.jpg","it asset Management/22617994f6c212b000e1444765fde780.jpg","it asset Management/37b17445afa73818b01c8f1286c26ff7.jpg","it asset Management/3fe56628c8b477f2eec153a2c4157272.jpg","it asset Management/4ab1a0cd82f31ad97b431670fe7c26c8.jpg","it asset Management/67ab9ededa43c6792efb13210afa38cf.jpg","it asset Management/76eceafed8e0366e0d7f9d52e5db8984.jpg","it asset Management/90376717281069c20c59b7df39be05b6.jpg","it asset Management/ad17ee443ebda9ca23c596b271f92461.jpg","it asset Management/ba2fde6f1765998b700373e4d3ccd2bf.jpg","it asset Management/eba7c6195183585115afc3578100eafb.jpg"]'>
+          <img class="project-image" src="it asset Management/1.jpg" alt="ภาพหน้าปกระบบ IT Asset Management">
+          <div class="project-body">
+            <h3>IT Asset Management</h3>
+            <p>ระบบจัดการทรัพย์สิน IT สำหรับบันทึก ติดตาม และตรวจสอบอุปกรณ์ภายในองค์กร ช่วยให้ทีม Support เห็นสถานะอุปกรณ์และข้อมูลการใช้งานได้เป็นระบบ</p>
+            <div class="tags">
+              <span class="tag">Asset Tracking</span>
+              <span class="tag">IT Support</span>
+              <span class="tag">PHP / MySQL</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project-tall" role="button" tabindex="0" data-project-title="Novel Reader" data-gallery='["novel_reader/1.jpg","novel_reader/44475ac45770a17f3a198cc857fe7125.jpg","novel_reader/7f76b58670e238e6e6eee98a4767e049.jpg","novel_reader/81f9d0bb5a5e7390d65e917481776db8.jpg","novel_reader/90a5b1c200d0a3c7e44b8b68a966c41d.jpg","novel_reader/b98d028a77aceef5d8b36621547b0cde.jpg","novel_reader/e4c195c87108bcee5c11997d428ee386.jpg"]'>
+          <img class="project-image" src="novel_reader/1.jpg" alt="ภาพหน้าปก Novel Reader">
+          <div class="project-body">
+            <h3>Novel Reader</h3>
+            <p>แอปอ่านนิยายที่ออกแบบหน้าจอสำหรับการอ่านต่อเนื่อง จัดหมวดหมู่เนื้อหา และให้ผู้ใช้เข้าถึงตอนที่ต้องการได้รวดเร็ว</p>
+            <div class="tags">
+              <span class="tag">Mobile UI</span>
+              <span class="tag">Flutter</span>
+              <span class="tag">Reader App</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project-tall" role="button" tabindex="0" data-project-title="AniRadar" data-gallery='["aniRadar/1.jpg","aniRadar/224300270e4533e2506c52328a02e439.jpg"]'>
+          <img class="project-image" src="aniRadar/1.jpg" alt="ภาพหน้าปก AniRadar">
+          <div class="project-body">
+            <h3>AniRadar</h3>
+            <p>แอปค้นหาและติดตามข้อมูลอนิเมะ ออกแบบให้ผู้ใช้ดูรายการ รายละเอียด และสถานะเรื่องที่สนใจได้ง่ายบนมือถือ</p>
+            <div class="tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">API</span>
+              <span class="tag">Anime Catalog</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" role="button" tabindex="0" data-project-title="LINE Bot XAU-USD" data-gallery='["line bot xau-usd/1.jpg","line bot xau-usd/4cacac9a7d274a817136431cc7af50f9.jpg","line bot xau-usd/87b5c09ed5ba2af6cbdf85b3f89bb328.jpg","line bot xau-usd/9036c23a0d76cd54a5c2907fb59919bc.jpg"]'>
+          <img class="project-image" src="line bot xau-usd/1.jpg" alt="ภาพหน้าปก LINE Bot XAU-USD">
+          <div class="project-body">
+            <h3>LINE Bot XAU-USD</h3>
+            <p>บอตแจ้งข้อมูลและสรุปสถานะทองคำ XAU/USD ผ่าน LINE สำหรับติดตามข้อมูลแบบรวดเร็วและใช้งานง่ายบนมือถือ</p>
+            <div class="tags">
+              <span class="tag">LINE Bot</span>
+              <span class="tag">Automation</span>
+              <span class="tag">Market Alert</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" role="button" tabindex="0" data-project-title="LINE Bot World Cup 2026" data-gallery='["line bot worldcup2026/1.jpg","line bot worldcup2026/0f11f9aaf5ab56ce0afcb16b5d8e54a0.jpg"]'>
+          <img class="project-image" src="line bot worldcup2026/1.jpg" alt="ภาพหน้าปก LINE Bot World Cup 2026">
+          <div class="project-body">
+            <h3>LINE Bot World Cup 2026</h3>
+            <p>บอตสำหรับแจ้งข้อมูลฟุตบอลโลก 2026 ผ่าน LINE เช่น โปรแกรมการแข่งขัน การติดตามข้อมูล และการตอบกลับผู้ใช้แบบอัตโนมัติ</p>
+            <div class="tags">
+              <span class="tag">LINE Bot</span>
+              <span class="tag">Schedule</span>
+              <span class="tag">Messaging API</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project-slide" role="button" tabindex="0" data-project-title="Medicaltool Presentation" data-gallery='["medicaltool/Slide1.PNG","medicaltool/Slide2.PNG","medicaltool/Slide3.PNG","medicaltool/Slide4.PNG","medicaltool/Slide5.PNG","medicaltool/Slide6.PNG","medicaltool/Slide7.PNG","medicaltool/Slide8.PNG","medicaltool/Slide9.PNG","medicaltool/Slide10.PNG","medicaltool/Slide11.PNG","medicaltool/Slide12.PNG","medicaltool/Slide13.PNG","medicaltool/Slide14.PNG","medicaltool/Slide15.PNG","medicaltool/Slide16.PNG","medicaltool/Slide17.PNG","medicaltool/Slide18.PNG","medicaltool/Slide19.PNG","medicaltool/Slide20.PNG","medicaltool/Slide21.PNG","medicaltool/Slide22.PNG","medicaltool/Slide23.PNG","medicaltool/Slide24.PNG","medicaltool/Slide25.PNG","medicaltool/Slide26.PNG","medicaltool/Slide27.PNG","medicaltool/Slide28.PNG","medicaltool/Slide29.PNG","medicaltool/Slide30.PNG","medicaltool/Slide31.PNG","medicaltool/Slide32.PNG"]'>
+          <img class="project-image" src="medicaltool/Slide1.PNG" alt="ภาพหน้าปกสไลด์ Medicaltool">
+          <div class="project-body">
+            <h3>Medicaltool</h3>
+            <p>สไลด์นำเสนอโปรแกรมตรวจสอบความพร้อมใช้งานเครื่องมือแพทย์ แปลงเป็นรูปเพื่อเปิดอ่านบนเว็บได้โดยตรง</p>
+            <div class="tags">
+              <span class="tag">Presentation</span>
+              <span class="tag">Hospital IT</span>
+              <span class="tag">32 Slides</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Skills</p>
+          <h2>ทักษะและเครื่องมือ</h2>
+        </div>
+        <p class="section-copy">ทักษะเน้นการดูแลระบบจริงในองค์กร ตั้งแต่โครงสร้างพื้นฐาน เครือข่าย ระบบโรงงาน ไปจนถึงการพัฒนาเครื่องมือช่วยงาน</p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skill-panel">
+          <h3>Network & Infrastructure</h3>
+          <div class="skill-cloud">
+            <span class="skill">VLAN</span>
+            <span class="skill">TCP/IP</span>
+            <span class="skill">Static / Dynamic Routing</span>
+            <span class="skill">Network Monitoring</span>
+            <span class="skill">Troubleshooting</span>
+            <span class="skill">CCTV</span>
+            <span class="skill">Printer / Endpoint Support</span>
+          </div>
+        </div>
+
+        <div class="skill-panel">
+          <h3>Industrial & Enterprise</h3>
+          <div class="skill-cloud">
+            <span class="skill">MES</span>
+            <span class="skill">EMS</span>
+            <span class="skill">ERP</span>
+            <span class="skill">OA</span>
+            <span class="skill">WMS</span>
+            <span class="skill">BI</span>
+            <span class="skill">Paperless System</span>
+            <span class="skill">Machine Setup</span>
+          </div>
+        </div>
+
+        <div class="skill-panel">
+          <h3>Programming</h3>
+          <div class="skill-cloud">
+            <span class="skill">PHP</span>
+            <span class="skill">MySQL</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Flutter / Dart</span>
+            <span class="skill">LINE Messaging API</span>
+          </div>
+        </div>
+
+        <div class="skill-panel">
+          <h3>Work Style</h3>
+          <div class="skill-cloud">
+            <span class="skill">User Support</span>
+            <span class="skill">Vendor Coordination</span>
+            <span class="skill">Documentation</span>
+            <span class="skill">Incident Follow-up</span>
+            <span class="skill">Factory Operation Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Education & Certifications</p>
+          <h2>การศึกษาและใบรับรอง</h2>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-panel">
+          <h3>การศึกษา</h3>
+          <p><strong>2020 - 2024</strong><br>ปริญญาตรี เทคโนโลยีสารสนเทศ<br>มหาวิทยาลัยราชภัฏอุบลราชธานี</p>
+          <p style="margin-top:16px"><strong>2016 - 2019</strong><br>สายการเรียน วิทย์-คณิต<br>โรงเรียนนุขันธ์</p>
+        </div>
+
+        <div class="info-panel">
+          <h3>Certifications</h3>
+          <div class="cert-row">
+            <div><strong>CCNA</strong><br><span>Cisco Certified Network Associate</span></div>
+            <span class="status">กำลังศึกษา</span>
+          </div>
+          <div class="cert-row">
+            <div><strong>Basic Network</strong><br><span>Udemy</span></div>
+            <span class="status done">สำเร็จ</span>
+          </div>
+          <div class="cert-row">
+            <div><strong>React 15 Workshop</strong></div>
+            <span class="status done">สำเร็จ</span>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>ภาษา</h3>
+          <p><strong>ไทย</strong> - เจ้าของภาษา</p>
+          <p style="margin-top:10px"><strong>อังกฤษ</strong> - อ่านเอกสาร Technical ได้</p>
+        </div>
+
+        <div class="info-panel">
+          <h3>เป้าหมายสายงาน</h3>
+          <p>พัฒนาทักษะด้าน IT Infrastructure, Network, Industrial IT และ Automation เพื่อสร้างระบบสนับสนุนองค์กรที่เสถียร ตรวจสอบได้ และดูแลง่ายในระยะยาว</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page">© 2026 ธวัชชัย จันทกิจ | IT Technician & Network Support</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="ดูรูปผลงาน">
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div>
+          <h3 class="lightbox-title" id="lightboxTitle">ผลงาน</h3>
+          <div class="lightbox-count" id="lightboxCount">1 / 1</div>
+        </div>
+        <button class="lightbox-action lightbox-close" type="button" aria-label="ปิดภาพ">&times;</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-action lightbox-prev" type="button" aria-label="รูปก่อนหน้า">‹</button>
+        <img class="lightbox-main" src="" alt="">
+        <button class="lightbox-action lightbox-next" type="button" aria-label="รูปถัดไป">›</button>
+      </div>
+      <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="รูปทั้งหมดในผลงานนี้"></div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = lightbox.querySelector(".lightbox-main");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxCount = document.getElementById("lightboxCount");
+    const lightboxThumbs = document.getElementById("lightboxThumbs");
+    const closeButton = lightbox.querySelector(".lightbox-close");
+    const prevButton = lightbox.querySelector(".lightbox-prev");
+    const nextButton = lightbox.querySelector(".lightbox-next");
+    let activeImages = [];
+    let activeIndex = 0;
+
+    const renderGallery = () => {
+      if (!activeImages.length) return;
+      const current = activeImages[activeIndex];
+      lightboxImage.src = current;
+      lightboxImage.alt = `${lightboxTitle.textContent} รูปที่ ${activeIndex + 1}`;
+      lightboxCount.textContent = `${activeIndex + 1} / ${activeImages.length}`;
+
+      lightboxThumbs.innerHTML = "";
+      activeImages.forEach((src, index) => {
+        const thumb = document.createElement("img");
+        thumb.className = `lightbox-thumb${index === activeIndex ? " active" : ""}`;
+        thumb.src = src;
+        thumb.alt = `${lightboxTitle.textContent} รูปย่อที่ ${index + 1}`;
+        thumb.addEventListener("click", () => {
+          activeIndex = index;
+          renderGallery();
+        });
+        lightboxThumbs.appendChild(thumb);
+      });
+    };
+
+    const openProjectGallery = (project) => {
+      const gallery = JSON.parse(project.dataset.gallery || "[]");
+      if (!gallery.length) return;
+      activeImages = gallery;
+      activeIndex = 0;
+      lightboxTitle.textContent = project.dataset.projectTitle || "ผลงาน";
+      renderGallery();
+      lightbox.classList.add("open");
+    };
+
+    document.querySelectorAll("[data-gallery]").forEach((project) => {
+      project.addEventListener("click", () => openProjectGallery(project));
+      project.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openProjectGallery(project);
+        }
+      });
+    });
+
+    const showOffset = (offset) => {
+      if (!activeImages.length) return;
+      activeIndex = (activeIndex + offset + activeImages.length) % activeImages.length;
+      renderGallery();
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+      activeImages = [];
+      activeIndex = 0;
+    };
+
+    closeButton.addEventListener("click", closeLightbox);
+    prevButton.addEventListener("click", () => showOffset(-1));
+    nextButton.addEventListener("click", () => showOffset(1));
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+      if (lightbox.classList.contains("open") && event.key === "ArrowLeft") showOffset(-1);
+      if (lightbox.classList.contains("open") && event.key === "ArrowRight") showOffset(1);
+    });
+  </script>
+</body>
+</html>
